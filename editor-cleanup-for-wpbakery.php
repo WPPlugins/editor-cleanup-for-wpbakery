@@ -6,7 +6,7 @@ Author: Jose Mortellaro
 Author URI: https://josemortellaro.com/
 Text Domain: editor-cleanup-for-wpbakery
 Domain Path: /languages/
-Version: 0.0.1
+Version: 0.0.2
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -19,7 +19,7 @@ GNU General Public License for more details.
 */
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly
 
-define( 'FDP_ECFWPB_PLUGIN_VERSION','0.0.1' );
+define( 'FDP_ECFWPB_PLUGIN_VERSION','0.0.2' );
 
 if( is_admin() ){
   define( 'FDP_ECFWPB_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );

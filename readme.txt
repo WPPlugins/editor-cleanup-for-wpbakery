@@ -1,9 +1,10 @@
 === Editor Cleanup For WPBakery: FDP add-on to clean up the WPBakery frontend editor ===
 Contributors: giuse
-Tags:  cleanup, wpbakery, visual composer, debugging, conflicts
+Donate link: buymeacoffee.com/josem
+Tags:  visual composer, wpbakery, cleanup, debugging, conflicts
 Requires at least: 4.6
-Tested up to: 6.1
-Stable tag: 0.0.1
+Tested up to: 6.3
+Stable tag: 0.0.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -52,6 +53,9 @@ For any question or if something doesn't work, don't hesitate to open a thread o
 
 == Changelog ==
 
+
+= 0.0.2 =
+*Fix: fatal error in the plugins settings page
 
 = 0.0.1 =
 *Initial release
