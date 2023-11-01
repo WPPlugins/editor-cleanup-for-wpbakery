@@ -6,7 +6,6 @@ Author: Jose Mortellaro
 Author URI: https://josemortellaro.com/
 Text Domain: editor-cleanup-for-wpbakery
 Domain Path: /languages/
-Requires Plugins: freesoul-deactivate-plugins
 Version: 0.0.3
 */
 /*  This program is free software; you can redistribute it and/or modify
@@ -29,7 +28,7 @@ define( 'FDP_ECFWPB_PLUGINS_DIR', untrailingslashit( dirname( __DIR__ ) ) );
 if( is_admin() ){
   if( wp_doing_ajax() && isset( $_REQUEST['action'] ) && false !== strpos( $_REQUEST['action'],'eos_dp' ) ){
     require_once FDP_ECFWPB_PLUGIN_DIR.'/admin/ecfwpb-ajax.php';
-  }
+  }  
   add_action( 'plugins_loaded',function(){
     if( defined( 'EOS_DP_VERSION' ) && defined( 'EOS_DP_PLUGIN_DIR' ) && defined( 'WPB_PLUGIN_FILE' ) ){
       if( version_compare( '2.1.6',EOS_DP_VERSION ) < 0 ){

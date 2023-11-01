@@ -2,7 +2,7 @@
 Contributors: giuse
 Tags:  visual composer, wpbakery, cleanup, debugging, conflicts
 Requires at least: 4.6
-Tested up to: 7.2
+Tested up to: 6.4
 Stable tag: 0.0.3
 Requires PHP: 5.6
 License: GPLv2 or later
@@ -20,7 +20,7 @@ It will not only clean up the assets of other plugins, but their PHP code will n
 
 Your WPBakery frontend editor will be faster and without conflicts with other plugins.
 
-Freesoul Deactivate Plugins and WPBakery page builder must be active, in another case this plugin will not run.
+Freesoul Deactivate Plugins and WPBakery page builder must be installed and active, in another case this plugin will not run.
 
 If you need to clean up the backend editor of WPBakery, you need only Freesoul Deactivate Plugins. You can do the cleanup by going to Freesoul Deactivate Plugins => Backend Singles.
 Then use the "Edit single" options that you will find for each post type.
@@ -45,17 +45,9 @@ Then use the "Edit single" options that you will find for each post type.
 
 
 
-== Backend Speed Optimization ==
-
-Get a faster dashboard with deep plugin analysis and backend optimizations.
-Read <a href="https://josemortellaro.com/backend-speed-optimization/">Backend Speed Optimization Service</a> for more information.
-
-
-
 == Help ==
 For any question or if something doesn't work, don't hesitate to open a thread on the <a href="https://wordpress.org/support/plugin/editor-cleanup-for-wpbakery/">support forum</a>.
 
-Please, before posting enable the debugging in wp-config.php. Need a step-by-step guide? Read <a href="https://freesoul-deactivate-plugins.com/how-to-enable-debugging-in-wordpress-a-step-by-step-guide/">this detailed tutorial</a> on <a href="https://freesoul-deactivate-plugins.com/how-to-enable-debugging-in-wordpress-a-step-by-step-guide/">how to enable debugging in WordPress</a> to learn more.
 
 
 == Changelog ==
