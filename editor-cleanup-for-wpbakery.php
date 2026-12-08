@@ -6,7 +6,8 @@ Author: Jose Mortellaro
 Author URI: https://josemortellaro.com/
 Text Domain: editor-cleanup-for-wpbakery
 Domain Path: /languages/
-Version: 0.0.2
+Requires Plugins: freesoul-deactivate-plugins
+Version: 0.0.3
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -17,24 +18,23 @@ but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU General Public License for more details.
 */
-defined( 'ABSPATH' ) || exit; // Exit if accessed directly
+defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
-define( 'FDP_ECFWPB_PLUGIN_VERSION','0.0.2' );
+define( 'FDP_ECFWPB_PLUGIN_VERSION','0.0.3' );
+define( 'FDP_ECFWPB_PLUGIN_FILE', untrailingslashit( plugin_basename( __FILE__ ) ) );
+define( 'FDP_ECFWPB_PLUGIN_URL', untrailingslashit( plugins_url( '', __FILE__ ) ) );
+define( 'FDP_ECFWPB_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
+define( 'FDP_ECFWPB_PLUGINS_DIR', untrailingslashit( dirname( __DIR__ ) ) );
 
 if( is_admin() ){
-  define( 'FDP_ECFWPB_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
+  if( wp_doing_ajax() && isset( $_REQUEST['action'] ) && false !== strpos( $_REQUEST['action'],'eos_dp' ) ){
+    require_once FDP_ECFWPB_PLUGIN_DIR.'/admin/ecfwpb-ajax.php';
+  }
   add_action( 'plugins_loaded',function(){
-    define( 'FDP_ECFWPB_PLUGINS_DIR', untrailingslashit( dirname( __DIR__ ) ) );
-    if( defined( 'EOS_DP_VERSION' ) && defined( 'EOS_DP_PLUGIN_DIR' ) && defined( 'WPB_PLUGIN_DIR' ) ){
-      if( version_compare( '1.8.9.0.1',EOS_DP_VERSION ) < 0 ){
+    if( defined( 'EOS_DP_VERSION' ) && defined( 'EOS_DP_PLUGIN_DIR' ) && defined( 'WPB_PLUGIN_FILE' ) ){
+      if( version_compare( '2.1.6',EOS_DP_VERSION ) < 0 ){
         define( 'FDP_WPB_PLUGIN_FILE', untrailingslashit( plugin_basename( WPB_PLUGIN_FILE ) ) );
-        define( 'FDP_ECFWPB_PLUGIN_FILE', untrailingslashit( plugin_basename( __FILE__ ) ) );
-        define( 'FDP_ECFWPB_PLUGIN_URL', untrailingslashit( plugins_url( '', __FILE__ ) ) );
         require_once FDP_ECFWPB_PLUGIN_DIR.'/admin/ecfwpb-admin.php';
-
-        if( defined( 'DOING_AJAX' ) && DOING_AJAX && isset( $_REQUEST['action'] ) && false !== strpos( $_REQUEST['action'],'eos_dp' ) ){
-          require_once FDP_ECFWPB_PLUGIN_DIR.'/admin/ecfwpb-ajax.php';
-        }
       }
     }
     elseif( defined( 'EOS_DP_VERSION' ) && !defined( 'WPB_PLUGIN_DIR' ) ){
